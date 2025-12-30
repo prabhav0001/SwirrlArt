@@ -1,0 +1,371 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const reasons = [
+	{
+		icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
+		title: 'Custom Creations',
+		description: 'Work with me to design a piece that perfectly matches your vision and space'
+	},
+	{
+		icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+		title: 'Quick Turnaround',
+		description: 'Most custom pieces are completed within 7-10 days from approval'
+	},
+	{
+		icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
+		title: 'Personal Touch',
+		description: 'Direct communication with the artist throughout the entire process'
+	},
+];
+
+const faqItems = [
+	{
+		question: 'How long does it take to create a custom piece?',
+		answer: 'Custom pieces typically take 7-10 days to complete after design approval. This includes curing time, finishing, and quality checks. Rush orders may be available for an additional fee.'
+	},
+	{
+		question: 'What information do you need for a custom order?',
+		answer: 'I\'ll need to know your preferred size, color palette, intended placement, and any specific design elements you have in mind. Feel free to share inspiration photos or Pinterest boards!'
+	},
+	{
+		question: 'Do you ship internationally?',
+		answer: 'Yes! I ship worldwide. Shipping costs and delivery times vary by location. All pieces are carefully packaged and fully insured during transit.'
+	},
+	{
+		question: 'What is your return policy?',
+		answer: 'Due to the custom nature of each piece, all sales are final. However, if your piece arrives damaged, I\'ll work with you to make it right. Customer satisfaction is my top priority.'
+	},
+];
+---
+
+<Layout
+	title="Contact - Swirrl Art | Get in Touch"
+	description="Have a question or want to commission a custom piece? Get in touch with me today. I'd love to hear from you!"
+>
+	<!-- Hero Section -->
+	<section class="relative py-20 lg:py-28 bg-gradient-to-br from-primary-50/50 via-white to-ocean-50/30 overflow-hidden">
+		<div class="absolute inset-0 overflow-hidden pointer-events-none">
+			<div class="absolute top-10 right-20 w-72 h-72 bg-primary-200/20 rounded-full blur-3xl"></div>
+			<div class="absolute bottom-20 left-10 w-96 h-96 bg-ocean-200/15 rounded-full blur-3xl"></div>
+		</div>
+
+		<div class="container-custom relative z-10">
+			<div class="max-w-3xl mx-auto text-center">
+				<h1 class="font-display text-5xl lg:text-6xl text-neutral-900 mb-6">
+					Let's <span class="gradient-text">Connect</span>
+				</h1>
+				<p class="text-xl text-neutral-600 leading-relaxed">
+					Have a question, want to commission a custom piece, or just want to say hello?
+					I'd love to hear from you!
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Contact Form & Info Section -->
+	<section class="section bg-white">
+		<div class="container-custom">
+			<div class="grid lg:grid-cols-2 gap-16">
+				<!-- Contact Form -->
+				<div>
+					<h2 class="font-display text-3xl lg:text-4xl text-neutral-900 mb-6">
+						Send Me a Message
+					</h2>
+					<p class="text-lg text-neutral-600 mb-8">
+						Fill out the form below and I'll get back to you within 24 hours.
+					</p>
+
+					<form class="space-y-6" id="contact-form">
+						<!-- Name -->
+						<div>
+							<label for="name" class="block text-sm font-medium text-neutral-700 mb-2">
+								Your Name *
+							</label>
+							<input
+								type="text"
+								id="name"
+								name="name"
+								required
+								class="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+								placeholder="John Doe"
+							/>
+						</div>
+
+						<!-- Email -->
+						<div>
+							<label for="email" class="block text-sm font-medium text-neutral-700 mb-2">
+								Email Address *
+							</label>
+							<input
+								type="email"
+								id="email"
+								name="email"
+								required
+								class="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+								placeholder="john@example.com"
+							/>
+						</div>
+
+						<!-- Phone (Optional) -->
+						<div>
+							<label for="phone" class="block text-sm font-medium text-neutral-700 mb-2">
+								Phone Number (Optional)
+							</label>
+							<input
+								type="tel"
+								id="phone"
+								name="phone"
+								class="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+								placeholder="+1 (555) 123-4567"
+							/>
+						</div>
+
+						<!-- Inquiry Type -->
+						<div>
+							<label for="inquiry-type" class="block text-sm font-medium text-neutral-700 mb-2">
+								What can I help you with? *
+							</label>
+							<select
+								id="inquiry-type"
+								name="inquiry-type"
+								required
+								class="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+							>
+								<option value="">Select an option</option>
+								<option value="custom">Custom Commission</option>
+								<option value="purchase">Purchase Existing Piece</option>
+								<option value="question">General Question</option>
+								<option value="collaboration">Collaboration Opportunity</option>
+								<option value="other">Other</option>
+							</select>
+						</div>
+
+						<!-- Message -->
+						<div>
+							<label for="message" class="block text-sm font-medium text-neutral-700 mb-2">
+								Your Message *
+							</label>
+							<textarea
+								id="message"
+								name="message"
+								required
+								rows="6"
+								class="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow resize-none"
+								placeholder="Tell me about your project or question..."
+							></textarea>
+						</div>
+
+						<!-- Submit Button -->
+						<button
+							type="submit"
+							class="btn btn-primary w-full text-lg py-4"
+						>
+							Send Message
+						</button>
+
+						<!-- Form Status Message -->
+						<div id="form-status" class="hidden p-4 rounded-xl"></div>
+					</form>
+				</div>
+
+				<!-- Contact Info & Additional Details -->
+				<div>
+					<!-- Quick Contact -->
+					<div class="card p-8 mb-8">
+						<h3 class="font-serif text-2xl text-neutral-900 mb-6">Quick Contact</h3>
+
+						<div class="space-y-6">
+							<!-- Email -->
+							<a href="mailto:hello@swirrart.com" class="flex items-start space-x-4 group">
+								<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-primary-100 flex items-center justify-center group-hover:bg-primary-200 transition-colors">
+									<svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+									</svg>
+								</div>
+								<div>
+									<div class="text-sm text-neutral-600 mb-1">Email</div>
+									<div class="text-lg font-medium text-neutral-900 group-hover:text-primary-600 transition-colors">
+										hello@swirrart.com
+									</div>
+								</div>
+							</a>
+
+							<!-- WhatsApp -->
+							<a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" class="flex items-start space-x-4 group">
+								<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center group-hover:bg-green-200 transition-colors">
+									<svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+										<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+									</svg>
+								</div>
+								<div>
+									<div class="text-sm text-neutral-600 mb-1">WhatsApp</div>
+									<div class="text-lg font-medium text-neutral-900 group-hover:text-primary-600 transition-colors">
+										Chat with me directly
+									</div>
+								</div>
+							</a>
+
+							<!-- Instagram -->
+							<a href="https://instagram.com/swirrart" target="_blank" rel="noopener noreferrer" class="flex items-start space-x-4 group">
+								<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-pink-100 flex items-center justify-center group-hover:bg-pink-200 transition-colors">
+									<svg class="w-6 h-6 text-pink-600" fill="currentColor" viewBox="0 0 24 24">
+										<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+									</svg>
+								</div>
+								<div>
+									<div class="text-sm text-neutral-600 mb-1">Instagram</div>
+									<div class="text-lg font-medium text-neutral-900 group-hover:text-primary-600 transition-colors">
+										@swirrart
+									</div>
+								</div>
+							</a>
+						</div>
+					</div>
+
+					<!-- Why Work With Me -->
+					<div class="space-y-6">
+						<h3 class="font-serif text-2xl text-neutral-900">Why Work With Me?</h3>
+						{reasons.map(reason => (
+							<div class="flex items-start space-x-4">
+								<div class="flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-resin flex items-center justify-center">
+									<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={reason.icon}/>
+									</svg>
+								</div>
+								<div>
+									<h4 class="font-medium text-neutral-900 mb-1">{reason.title}</h4>
+									<p class="text-sm text-neutral-600">{reason.description}</p>
+								</div>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- FAQ Section -->
+	<section class="section bg-gradient-to-br from-neutral-50 to-primary-50/20">
+		<div class="container-custom">
+			<div class="text-center mb-16">
+				<h2 class="font-display text-4xl lg:text-5xl text-neutral-900 mb-4">
+					Frequently Asked Questions
+				</h2>
+				<p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+					Quick answers to common questions
+				</p>
+			</div>
+
+			<div class="max-w-3xl mx-auto space-y-4">
+				{faqItems.map((item, index) => (
+					<div class="card overflow-hidden">
+						<button
+							class="faq-button w-full text-left p-6 flex items-center justify-between"
+							data-faq={index}
+						>
+							<span class="font-medium text-neutral-900 pr-8">{item.question}</span>
+							<svg class="w-6 h-6 text-primary-600 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+							</svg>
+						</button>
+						<div class="faq-content hidden px-6 pb-6">
+							<p class="text-neutral-600 leading-relaxed">{item.answer}</p>
+						</div>
+					</div>
+				))}
+			</div>
+
+			<div class="text-center mt-12">
+				<p class="text-lg text-neutral-600 mb-4">Still have questions?</p>
+				<a href="#contact-form" class="btn btn-primary text-lg px-8 py-4">
+					Send Me a Message
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA Section -->
+	<section class="section bg-gradient-to-br from-primary-600 to-ocean-600 text-white relative overflow-hidden">
+		<div class="absolute inset-0 opacity-10">
+			<div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 30px 30px;"></div>
+		</div>
+
+		<div class="container-custom relative z-10">
+			<div class="max-w-3xl mx-auto text-center">
+				<h2 class="font-display text-4xl lg:text-5xl mb-6">
+					Ready to Start Your Project?
+				</h2>
+				<p class="text-xl mb-8 opacity-90 leading-relaxed">
+					Let's create something beautiful together. Reach out today and let's discuss your vision.
+				</p>
+				<a
+					href="https://wa.me/1234567890?text=Hi! I'm interested in commissioning a custom resin art piece"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="btn bg-white text-primary-700 hover:bg-neutral-50 text-lg px-8 py-4 inline-flex items-center"
+				>
+					<svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+						<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+					</svg>
+					Chat on WhatsApp
+				</a>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		// FAQ Accordion
+		const faqButtons = document.querySelectorAll('.faq-button');
+
+		faqButtons.forEach(button => {
+			button.addEventListener('click', () => {
+				const content = button.nextElementSibling as HTMLElement;
+				const icon = button.querySelector('svg') as SVGElement;
+				const isOpen = !content.classList.contains('hidden');
+
+				// Close all other FAQs
+				document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+				document.querySelectorAll('.faq-button svg').forEach(i => i.classList.remove('rotate-180'));
+
+				// Toggle current FAQ
+				if (!isOpen) {
+					content.classList.remove('hidden');
+					icon.classList.add('rotate-180');
+				}
+			});
+		});
+
+		// Contact Form Submission
+		const form = document.getElementById('contact-form') as HTMLFormElement;
+		const formStatus = document.getElementById('form-status') as HTMLElement;
+
+		form?.addEventListener('submit', async (e) => {
+			e.preventDefault();
+
+			// Show loading state
+			const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+			const originalText = submitButton.textContent;
+			submitButton.textContent = 'Sending...';
+			submitButton.disabled = true;
+
+			// Simulate form submission (replace with actual API call)
+			setTimeout(() => {
+				formStatus.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+				formStatus.classList.add('bg-green-100', 'text-green-700');
+				formStatus.textContent = 'Thank you! Your message has been sent. I\'ll get back to you within 24 hours.';
+
+				form.reset();
+				submitButton.textContent = originalText || 'Send Message';
+				submitButton.disabled = false;
+
+				// Hide success message after 5 seconds
+				setTimeout(() => {
+					formStatus.classList.add('hidden');
+				}, 5000);
+			}, 1500);
+		});
+	});
+</script>

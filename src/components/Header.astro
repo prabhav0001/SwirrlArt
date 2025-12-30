@@ -1,0 +1,88 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+	{ href: '/', label: 'Home' },
+	{ href: '/gallery', label: 'Gallery' },
+	{ href: '/about', label: 'About' },
+	{ href: '/contact', label: 'Contact' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-neutral-200/50">
+	<nav class="container-custom py-4 lg:py-6">
+		<div class="flex items-center justify-between">
+			<!-- Logo -->
+			<a href="/" class="flex items-center space-x-2 group">
+				<div class="w-10 h-10 rounded-full bg-gradient-resin flex items-center justify-center">
+					<span class="text-white font-display font-bold text-xl">S</span>
+				</div>
+				<span class="font-display text-2xl text-neutral-900 group-hover:text-primary-600 transition-colors">
+					Swirrl Art
+				</span>
+			</a>
+
+			<!-- Desktop Navigation -->
+			<div class="hidden md:flex items-center space-x-8">
+				{navLinks.map(link => (
+					<a
+						href={link.href}
+						class={`text-sm font-medium transition-colors duration-200 ${
+							currentPath === link.href
+								? 'text-primary-600'
+								: 'text-neutral-700 hover:text-primary-600'
+						}`}
+					>
+						{link.label}
+					</a>
+				))}
+			</div>
+
+			<!-- CTA Button -->
+			<a href="/contact" class="hidden md:block btn btn-primary">
+				Get in Touch
+			</a>
+
+			<!-- Mobile Menu Button -->
+			<button
+				id="mobile-menu-button"
+				class="md:hidden p-2 text-neutral-700 hover:text-primary-600 transition-colors"
+				aria-label="Toggle menu"
+			>
+				<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+				</svg>
+			</button>
+		</div>
+
+		<!-- Mobile Navigation -->
+		<div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 space-y-4">
+			{navLinks.map(link => (
+				<a
+					href={link.href}
+					class={`block text-base font-medium transition-colors duration-200 ${
+						currentPath === link.href
+							? 'text-primary-600'
+							: 'text-neutral-700 hover:text-primary-600'
+					}`}
+				>
+					{link.label}
+				</a>
+			))}
+			<a href="/contact" class="block btn btn-primary w-full text-center">
+				Get in Touch
+			</a>
+		</div>
+	</nav>
+</header>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const button = document.getElementById('mobile-menu-button');
+		const menu = document.getElementById('mobile-menu');
+
+		button?.addEventListener('click', () => {
+			menu?.classList.toggle('hidden');
+		});
+	});
+</script>

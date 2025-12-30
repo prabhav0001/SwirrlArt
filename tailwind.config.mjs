@@ -1,0 +1,128 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+	theme: {
+		extend: {
+			colors: {
+				// Resin Art Inspired Palette
+				primary: {
+					50: '#fdfcfe',
+					100: '#fbf8fc',
+					200: '#f7f0f9',
+					300: '#f0e4f4',
+					400: '#e5d0ec',
+					500: '#d8b4e1',
+					600: '#c78dd4',
+					700: '#b066c4',
+					800: '#8e4ea6',
+					900: '#6d3a7f',
+				},
+				ocean: {
+					50: '#f0f9ff',
+					100: '#e0f2fe',
+					200: '#b9e6fe',
+					300: '#7dd3fc',
+					400: '#38bdf8',
+					500: '#0ea5e9',
+					600: '#0284c7',
+					700: '#0369a1',
+					800: '#075985',
+					900: '#0c4a6e',
+				},
+				coral: {
+					50: '#fff5f5',
+					100: '#ffe9e9',
+					200: '#ffd6d6',
+					300: '#ffb8b8',
+					400: '#ff9090',
+					500: '#ff6b6b',
+					600: '#f54444',
+					700: '#e02828',
+					800: '#c21f1f',
+					900: '#a11d1d',
+				},
+				gold: {
+					50: '#fffef0',
+					100: '#fffbd6',
+					200: '#fff5ad',
+					300: '#ffec7a',
+					400: '#ffdd3d',
+					500: '#ffc814',
+					600: '#f5a500',
+					700: '#c87c02',
+					800: '#a06008',
+					900: '#854f0b',
+				},
+				neutral: {
+					50: '#fafaf9',
+					100: '#f5f5f4',
+					200: '#e7e5e4',
+					300: '#d6d3d1',
+					400: '#a8a29e',
+					500: '#78716c',
+					600: '#57534e',
+					700: '#44403c',
+					800: '#292524',
+					900: '#1c1917',
+				},
+			},
+			fontFamily: {
+				serif: ['Playfair Display', 'Georgia', 'serif'],
+				sans: ['Inter', 'system-ui', 'sans-serif'],
+				display: ['Cormorant Garamond', 'serif'],
+			},
+			fontSize: {
+				'display-xl': ['4.5rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+				'display-lg': ['3.75rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+				'display-md': ['3rem', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+				'display-sm': ['2.25rem', { lineHeight: '1.3', letterSpacing: '-0.01em' }],
+			},
+			spacing: {
+				'18': '4.5rem',
+				'88': '22rem',
+				'100': '25rem',
+				'120': '30rem',
+			},
+			maxWidth: {
+				'8xl': '88rem',
+				'9xl': '96rem',
+			},
+			animation: {
+				'fade-in': 'fadeIn 0.6s ease-out',
+				'slide-up': 'slideUp 0.6s ease-out',
+				'float': 'float 6s ease-in-out infinite',
+				'shimmer': 'shimmer 2s linear infinite',
+			},
+			keyframes: {
+				fadeIn: {
+					'0%': { opacity: '0' },
+					'100%': { opacity: '1' },
+				},
+				slideUp: {
+					'0%': { transform: 'translateY(20px)', opacity: '0' },
+					'100%': { transform: 'translateY(0)', opacity: '1' },
+				},
+				float: {
+					'0%, 100%': { transform: 'translateY(0)' },
+					'50%': { transform: 'translateY(-10px)' },
+				},
+				shimmer: {
+					'0%': { backgroundPosition: '-1000px 0' },
+					'100%': { backgroundPosition: '1000px 0' },
+				},
+			},
+			backgroundImage: {
+				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+				'gradient-ocean': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+				'gradient-sunset': 'linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%)',
+				'gradient-resin': 'linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)',
+			},
+			boxShadow: {
+				'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+				'soft-lg': '0 10px 40px -10px rgba(0, 0, 0, 0.1)',
+				'inner-soft': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.06)',
+			},
+		},
+	},
+	plugins: [],
+}

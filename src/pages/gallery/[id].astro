@@ -1,0 +1,317 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const { id } = Astro.params;
+
+// In a real app, you'd fetch this data from a CMS or database
+const products: Record<string, any> = {
+	'1': {
+		title: 'Ocean Dreams',
+		category: 'Wall Art',
+		price: '$299',
+		colors: 'Ocean Blue & Purple',
+		size: '24" x 36"',
+		materials: 'Premium epoxy resin, pigments, wood panel',
+		description: 'A mesmerizing piece capturing the depth and movement of ocean waves. The swirling blues and purples create a sense of calm and wonder, perfect for bringing tranquility to any space.',
+		features: [
+			'Hand-poured with premium epoxy resin',
+			'UV-resistant coating for lasting color',
+			'Ready to hang with mounted hardware',
+			'Signed and dated by the artist',
+			'Certificate of authenticity included'
+		],
+		dimensions: {
+			width: '24 inches',
+			height: '36 inches',
+			depth: '1.5 inches',
+			weight: '8 lbs'
+		},
+		gradient: 'from-ocean-400 to-primary-300'
+	}
+};
+
+const product = products[id as string] || products['1'];
+
+const relatedProducts = [
+	{ id: 5, title: 'Midnight Ocean', price: '$349', gradient: 'from-ocean-700 to-neutral-400' },
+	{ id: 7, title: 'Emerald Mist', price: '$279', gradient: 'from-ocean-500 to-primary-400' },
+	{ id: 10, title: 'Sunset Boulevard', price: '$329', gradient: 'from-coral-500 to-primary-600' },
+];
+
+export function getStaticPaths() {
+	return [
+		{params: {id: '1'}},
+		{params: {id: '2'}},
+		{params: {id: '3'}},
+		{params: {id: '4'}},
+		{params: {id: '5'}},
+		{params: {id: '6'}},
+		{params: {id: '7'}},
+		{params: {id: '8'}},
+		{params: {id: '9'}},
+		{params: {id: '10'}},
+		{params: {id: '11'}},
+		{params: {id: '12'}},
+	];
+}
+---
+
+<Layout
+	title={`${product.title} - ${product.category} | Swirrl Art`}
+	description={product.description}
+>
+	<!-- Breadcrumb -->
+	<div class="bg-neutral-50 border-b border-neutral-200">
+		<div class="container-custom py-4">
+			<nav class="flex items-center space-x-2 text-sm text-neutral-600">
+				<a href="/" class="hover:text-primary-600 transition-colors">Home</a>
+				<span>/</span>
+				<a href="/gallery" class="hover:text-primary-600 transition-colors">Gallery</a>
+				<span>/</span>
+				<span class="text-neutral-900">{product.title}</span>
+			</nav>
+		</div>
+	</div>
+
+	<!-- Product Detail Section -->
+	<section class="section bg-white">
+		<div class="container-custom">
+			<div class="grid lg:grid-cols-2 gap-12 lg:gap-16 mb-20">
+				<!-- Image Gallery -->
+				<div class="space-y-4">
+					<!-- Main Image -->
+					<div class={`aspect-[3/4] rounded-3xl overflow-hidden shadow-soft-lg bg-gradient-to-br ${product.gradient}`}>
+						<div class="w-full h-full flex items-center justify-center">
+							<svg class="w-24 h-24 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+							</svg>
+						</div>
+					</div>
+
+					<!-- Thumbnail Gallery -->
+					<div class="grid grid-cols-4 gap-4">
+						{[1, 2, 3, 4].map(i => (
+							<button class={`aspect-square rounded-xl overflow-hidden shadow-soft hover:shadow-soft-lg transition-shadow ${i === 1 ? 'ring-2 ring-primary-600' : ''}`}>
+								<div class={`w-full h-full bg-gradient-to-br ${product.gradient} opacity-${100 - (i * 10)}`}></div>
+							</button>
+						))}
+					</div>
+				</div>
+
+				<!-- Product Info -->
+				<div>
+					<div class="mb-4">
+						<span class="inline-block px-4 py-2 bg-primary-100 text-primary-700 rounded-full text-sm font-medium">
+							{product.category}
+						</span>
+					</div>
+
+					<h1 class="font-display text-4xl lg:text-5xl text-neutral-900 mb-4">
+						{product.title}
+					</h1>
+
+					<div class="flex items-baseline space-x-4 mb-8">
+						<span class="text-4xl font-bold text-neutral-900">{product.price}</span>
+						<span class="text-neutral-500 line-through text-xl">$399</span>
+						<span class="text-sm text-green-600 font-medium bg-green-50 px-3 py-1 rounded-full">Save 25%</span>
+					</div>
+
+					<p class="text-lg text-neutral-600 mb-8 leading-relaxed">
+						{product.description}
+					</p>
+
+					<!-- Product Details -->
+					<div class="space-y-4 mb-8 pb-8 border-b border-neutral-200">
+						<div class="flex items-center justify-between">
+							<span class="text-neutral-600">Size:</span>
+							<span class="font-medium text-neutral-900">{product.size}</span>
+						</div>
+						<div class="flex items-center justify-between">
+							<span class="text-neutral-600">Colors:</span>
+							<span class="font-medium text-neutral-900">{product.colors}</span>
+						</div>
+						<div class="flex items-center justify-between">
+							<span class="text-neutral-600">Materials:</span>
+							<span class="font-medium text-neutral-900">Premium Resin</span>
+						</div>
+						<div class="flex items-center justify-between">
+							<span class="text-neutral-600">Availability:</span>
+							<span class="font-medium text-green-600 flex items-center">
+								<svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+								</svg>
+								In Stock
+							</span>
+						</div>
+					</div>
+
+					<!-- CTAs -->
+					<div class="space-y-4 mb-8">
+						<a href="/contact?product=ocean-dreams" class="btn btn-primary w-full text-lg py-4">
+							<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+							</svg>
+							Purchase Now
+						</a>
+						<a href="https://wa.me/1234567890?text=I'm interested in Ocean Dreams" target="_blank" class="btn btn-secondary w-full text-lg py-4">
+							<svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+								<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+							</svg>
+							Inquire on WhatsApp
+						</a>
+					</div>
+
+					<!-- Features -->
+					<div class="bg-neutral-50 rounded-2xl p-6">
+						<h3 class="font-serif text-lg font-semibold text-neutral-900 mb-4">What's Included</h3>
+						<ul class="space-y-3">
+							{product.features.map((feature: string) => (
+								<li class="flex items-start">
+									<svg class="w-5 h-5 text-primary-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+										<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+									</svg>
+									<span class="text-neutral-700">{feature}</span>
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<!-- Product Details Tabs -->
+			<div class="mb-20">
+				<div class="border-b border-neutral-200 mb-8">
+					<div class="flex space-x-8">
+						<button class="tab-button pb-4 px-2 font-medium border-b-2 border-primary-600 text-primary-600" data-tab="details">
+							Details & Dimensions
+						</button>
+						<button class="tab-button pb-4 px-2 font-medium border-b-2 border-transparent text-neutral-600 hover:text-neutral-900" data-tab="care">
+							Care Instructions
+						</button>
+						<button class="tab-button pb-4 px-2 font-medium border-b-2 border-transparent text-neutral-600 hover:text-neutral-900" data-tab="shipping">
+							Shipping Info
+						</button>
+					</div>
+				</div>
+
+				<!-- Tab Content -->
+				<div id="tab-details" class="tab-content">
+					<div class="grid md:grid-cols-2 gap-8">
+						<div>
+							<h3 class="font-serif text-xl font-semibold text-neutral-900 mb-4">Dimensions</h3>
+							<dl class="space-y-3">
+								<div class="flex justify-between">
+									<dt class="text-neutral-600">Width:</dt>
+									<dd class="font-medium text-neutral-900">{product.dimensions.width}</dd>
+								</div>
+								<div class="flex justify-between">
+									<dt class="text-neutral-600">Height:</dt>
+									<dd class="font-medium text-neutral-900">{product.dimensions.height}</dd>
+								</div>
+								<div class="flex justify-between">
+									<dt class="text-neutral-600">Depth:</dt>
+									<dd class="font-medium text-neutral-900">{product.dimensions.depth}</dd>
+								</div>
+								<div class="flex justify-between">
+									<dt class="text-neutral-600">Weight:</dt>
+									<dd class="font-medium text-neutral-900">{product.dimensions.weight}</dd>
+								</div>
+							</dl>
+						</div>
+						<div>
+							<h3 class="font-serif text-xl font-semibold text-neutral-900 mb-4">Materials</h3>
+							<p class="text-neutral-600 leading-relaxed">
+								{product.materials}. Each piece is crafted with premium materials ensuring
+								long-lasting beauty and durability. The resin is UV-resistant and
+								maintains its clarity and color over time.
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<div id="tab-care" class="tab-content hidden">
+					<div class="prose max-w-none">
+						<h3 class="font-serif text-xl font-semibold text-neutral-900 mb-4">Caring for Your Resin Art</h3>
+						<ul class="space-y-3 text-neutral-600">
+							<li>• Clean with a soft, damp cloth. Avoid abrasive materials.</li>
+							<li>• Keep away from direct sunlight for extended periods to maintain color vibrancy.</li>
+							<li>• Avoid exposure to extreme temperatures.</li>
+							<li>• Do not use harsh chemicals or solvents for cleaning.</li>
+							<li>• Handle with care to prevent scratches or damage.</li>
+						</ul>
+					</div>
+				</div>
+
+				<div id="tab-shipping" class="tab-content hidden">
+					<div class="prose max-w-none">
+						<h3 class="font-serif text-xl font-semibold text-neutral-900 mb-4">Shipping & Delivery</h3>
+						<p class="text-neutral-600 mb-4">
+							We take great care in packaging your artwork to ensure it arrives safely.
+							Each piece is carefully wrapped and secured in a custom box.
+						</p>
+						<ul class="space-y-3 text-neutral-600">
+							<li>• Free shipping on orders over $200</li>
+							<li>• Standard delivery: 5-7 business days</li>
+							<li>• Express shipping available</li>
+							<li>• Full insurance included</li>
+							<li>• Tracking number provided</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<!-- Related Products -->
+			<div>
+				<h2 class="font-display text-3xl lg:text-4xl text-neutral-900 mb-8 text-center">
+					You Might Also Like
+				</h2>
+				<div class="grid md:grid-cols-3 gap-8">
+					{relatedProducts.map(related => (
+						<a href={`/gallery/${related.id}`} class="group card overflow-hidden">
+							<div class={`aspect-[3/4] bg-gradient-to-br ${related.gradient}`}>
+								<div class="w-full h-full flex items-center justify-center hover-scale">
+									<svg class="w-16 h-16 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+									</svg>
+								</div>
+							</div>
+							<div class="p-6">
+								<h3 class="font-serif text-xl text-neutral-900 mb-2 group-hover:text-primary-600 transition-colors">
+									{related.title}
+								</h3>
+								<span class="text-xl font-bold text-neutral-900">{related.price}</span>
+							</div>
+						</a>
+					))}
+				</div>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const tabButtons = document.querySelectorAll('.tab-button');
+		const tabContents = document.querySelectorAll('.tab-content');
+
+		tabButtons.forEach(button => {
+			button.addEventListener('click', () => {
+				const tabName = button.getAttribute('data-tab');
+
+				// Update buttons
+				tabButtons.forEach(btn => {
+					btn.classList.remove('border-primary-600', 'text-primary-600');
+					btn.classList.add('border-transparent', 'text-neutral-600');
+				});
+				button.classList.add('border-primary-600', 'text-primary-600');
+				button.classList.remove('border-transparent', 'text-neutral-600');
+
+				// Update content
+				tabContents.forEach(content => {
+					content.classList.add('hidden');
+				});
+				document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
+			});
+		});
+	});
+</script>
